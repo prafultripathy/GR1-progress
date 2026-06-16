@@ -10,10 +10,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
 <style>
 :root,[data-theme="light"]{
-  --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);
-  --text-sm:clamp(.875rem,.8rem + .35vw,1rem);
-  --text-base:clamp(1rem,.95rem + .25vw,1.125rem);
-  --text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+  --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);
+  --text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
   --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
   --space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;
   --radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;
@@ -33,103 +31,68 @@
   --color-done:#5fb08a;--color-remaining:#d8a250;--color-route:#e07070;
   --shadow-sm:0 1px 2px rgba(0,0,0,.22);--shadow-md:0 4px 12px rgba(0,0,0,.32);
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme]){
-  --color-bg:#171614;--color-surface:#1c1b19;--color-surface-2:#201f1d;
-  --color-surface-offset:#252320;--color-border:#393836;
-  --color-text:#ebe8e1;--color-text-muted:#b0ada6;
-  --color-primary:#5fb08a;--color-primary-hover:#4f9877;
-  --color-done:#5fb08a;--color-remaining:#d8a250;--color-route:#e07070;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.22);--shadow-md:0 4px 12px rgba(0,0,0,.32);
-}}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
 body{font-family:var(--font-body);background:var(--color-bg);color:var(--color-text);font-size:var(--text-base);line-height:1.5}
 button,input{font:inherit}button{cursor:pointer}
-/* Layout */
 .app{display:grid;grid-template-columns:440px 1fr;height:100dvh}
-.sidebar{background:var(--color-surface);border-right:1px solid var(--color-border);padding:var(--space-6);overflow-y:auto;display:flex;flex-direction:column;gap:0}
+.sidebar{background:var(--color-surface);border-right:1px solid var(--color-border);padding:var(--space-6);overflow-y:auto}
 #map{height:100%;width:100%}
-/* Brand */
 .brand{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-4);margin-bottom:var(--space-6)}
 .logo{display:flex;gap:.9rem;align-items:center}
 .logo h1{margin:0;font-family:var(--font-display);font-size:var(--text-xl);line-height:1.05}
 .muted{color:var(--color-text-muted);font-size:var(--text-xs)}
-/* Cards */
 .card{background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-5);margin-bottom:var(--space-4);box-shadow:var(--shadow-sm)}
-.card h2{margin:0 0 .45rem 0;font-size:var(--text-lg);font-family:var(--font-display)}
-.card-sub{color:var(--color-text-muted);font-size:var(--text-xs);margin:0 0 .9rem 0}
-/* Form */
+.card h2{margin:0 0 .3rem 0;font-size:var(--text-lg);font-family:var(--font-display)}
+.card-sub{color:var(--color-text-muted);font-size:var(--text-xs);margin:0 0 .85rem 0}
 .stack{display:grid;gap:var(--space-3)}
 .field-label{font-size:var(--text-sm);font-weight:600;display:block;margin-bottom:.3rem}
-input[type="text"],input[type="password"],input[type="file"]{
-  width:100%;padding:.75rem .9rem;border-radius:var(--radius-md);
-  border:1px solid var(--color-border);background:var(--color-bg);color:var(--color-text);
-  transition:border-color .15s;
-}
+.field-hint{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:.25rem}
+input[type="text"],input[type="password"]{width:100%;padding:.75rem .9rem;border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-bg);color:var(--color-text);transition:border-color .15s}
 input:focus{outline:2px solid var(--color-primary);outline-offset:2px;border-color:var(--color-primary)}
-/* Buttons */
 .btns{display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center}
 .btn{border:none;border-radius:999px;padding:.7rem 1.1rem;font-weight:600;font-size:var(--text-sm);transition:background .15s,opacity .15s}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn-primary{background:var(--color-primary);color:#fff}
 .btn-primary:hover:not(:disabled){background:var(--color-primary-hover)}
 .btn-secondary{background:var(--color-surface-offset);color:var(--color-text);border:1px solid var(--color-border)}
-.btn-secondary:hover:not(:disabled){filter:brightness(.96)}
 .btn-danger{background:#c44b4b;color:#fff}
-.btn-danger:hover:not(:disabled){background:#a03838}
-/* Search results */
 .search-results{display:grid;gap:.5rem;max-height:180px;overflow-y:auto;margin-top:.5rem}
 .result-btn{padding:.65rem .8rem;border:1px solid var(--color-border);background:var(--color-bg);border-radius:var(--radius-lg);text-align:left;width:100%;display:block;cursor:pointer;transition:background .12s}
 .result-btn:hover{background:var(--color-surface-offset)}
 .result-btn strong{display:block;font-size:var(--text-sm)}
 .result-btn span{font-size:var(--text-xs);color:var(--color-text-muted)}
-/* Stats */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
 .stat{padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);background:var(--color-bg);border:1px solid var(--color-border)}
 .stat-label{font-size:var(--text-xs);color:var(--color-text-muted);margin-bottom:.25rem}
 .stat-value{font-size:1.4rem;font-weight:700;font-family:var(--font-display)}
-/* Progress bar */
 .progress-wrap{margin-top:.9rem}
 .progress-labels{display:flex;justify-content:space-between;font-size:var(--text-xs);color:var(--color-text-muted);margin-bottom:.4rem}
 .progress-track{height:10px;background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:999px;overflow:hidden}
 .progress-fill{height:100%;background:var(--color-done);border-radius:999px;width:0%;transition:width .5s cubic-bezier(.4,0,.2,1)}
-/* Legend */
 .legend{display:flex;gap:var(--space-4);flex-wrap:wrap;margin-bottom:.75rem}
 .legend-item{display:flex;align-items:center;gap:.4rem;font-size:var(--text-xs);color:var(--color-text-muted)}
 .legend-line{width:26px;height:5px;border-radius:3px}
-/* Segment list */
 .segments{display:grid;gap:var(--space-3)}
 .segment-card{padding:var(--space-3) var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-bg);display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)}
-.segment-info{min-width:0}
 .segment-name{font-weight:600;font-size:var(--text-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .segment-dist{font-size:var(--text-xs);color:var(--color-text-muted)}
-/* Map badge */
 .map-wrap{position:relative}
 .map-badge{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:600;background:rgba(249,248,245,.93);padding:.55rem 1rem;border-radius:999px;border:1px solid rgba(0,0,0,.1);box-shadow:var(--shadow-md);font-size:var(--text-xs);color:var(--color-text-muted);white-space:nowrap;pointer-events:none}
 .map-sync{position:absolute;top:12px;right:12px;z-index:600;background:rgba(249,248,245,.93);padding:.5rem .9rem;border-radius:999px;border:1px solid rgba(0,0,0,.1);box-shadow:var(--shadow-md);font-size:var(--text-xs);color:var(--color-text-muted)}
-/* Hint */
 .hint{font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.5}
 .err{font-size:var(--text-xs);color:#c44b4b;min-height:1.2rem}
-/* Chosen tag */
+.ok{font-size:var(--text-xs);color:var(--color-done);min-height:1.2rem}
 .chosen-tag{display:inline-flex;align-items:center;gap:.4rem;background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:999px;padding:.3rem .7rem;font-size:var(--text-xs);color:var(--color-text);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chosen-tag .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.dot-start{background:#4f9877}
-.dot-end{background:#c44b4b}
-/* Setup overlay */
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot-start{background:#4f9877}.dot-end{background:#c44b4b}
 .setup-overlay{display:none;position:fixed;inset:0;background:rgba(23,22,20,.65);z-index:9000;align-items:center;justify-content:center;padding:var(--space-8)}
 .setup-overlay.open{display:flex}
-.setup-box{max-width:540px;width:100%;background:var(--color-surface);border-radius:var(--radius-xl);padding:var(--space-8);box-shadow:var(--shadow-md);display:grid;gap:var(--space-5)}
+.setup-box{max-width:560px;width:100%;background:var(--color-surface);border-radius:var(--radius-xl);padding:var(--space-8);box-shadow:var(--shadow-md);display:grid;gap:var(--space-5);max-height:90dvh;overflow-y:auto}
 .setup-box h1{margin:0;font-family:var(--font-display);font-size:var(--text-xl)}
-.setup-steps{background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:.5rem}
-.setup-step{font-size:var(--text-xs);display:grid;grid-template-columns:1.4rem 1fr;gap:.4rem}
-.setup-step b{color:var(--color-primary)}
-/* Bin ID display */
-.bin-id-box{background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:.65rem .9rem;font-size:var(--text-xs);font-family:monospace;word-break:break-all;color:var(--color-text);user-select:all}
-/* Responsive */
-@media(max-width:1020px){
-  .app{grid-template-columns:1fr;grid-template-rows:auto 50dvh}
-  .sidebar{border-right:none;border-bottom:1px solid var(--color-border)}
-}
+.info-box{background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);font-size:var(--text-xs);line-height:1.7}
+.info-box b{color:var(--color-primary)}
+.bin-id-box{background:var(--color-bg);border:2px solid var(--color-done);border-radius:var(--radius-md);padding:.65rem .9rem;font-size:var(--text-sm);font-family:monospace;word-break:break-all;color:var(--color-text);user-select:all;font-weight:700}
+@media(max-width:1020px){.app{grid-template-columns:1fr;grid-template-rows:auto 50dvh}.sidebar{border-right:none;border-bottom:1px solid var(--color-border)}}
 </style>
 </head>
 <body>
@@ -139,32 +102,44 @@ input:focus{outline:2px solid var(--color-primary);outline-offset:2px;border-col
   <div class="setup-box">
     <div>
       <h1>GR1 Progress · Setup</h1>
-      <p class="muted" style="margin:.4rem 0 0;font-size:var(--text-sm)">Connect to your JSONBin cloud store so progress persists across every device.</p>
+      <p class="muted" style="margin:.4rem 0 0;font-size:var(--text-sm)">Connect to JSONBin.io to save your progress across all devices.</p>
     </div>
-    <div class="setup-steps">
-      <div class="setup-step"><b>1.</b><span>Go to <a href="https://jsonbin.io" target="_blank" rel="noopener">jsonbin.io</a> → log in → <strong>API Keys</strong> → copy your <strong>Master Key</strong>.</span></div>
-      <div class="setup-step"><b>2.</b><span>Paste it below, then either <em>Create a new bin</em> (first device only) or paste an existing Bin ID.</span></div>
-      <div class="setup-step"><b>3.</b><span>Copy the Bin ID and save it somewhere safe — paste the same ID on every other device.</span></div>
+
+    <div class="info-box">
+      <div style="margin-bottom:.5rem"><b>What to enter:</b></div>
+      <div>① <b>Master Key</b> — found on jsonbin.io → API Keys → your main key starting with <code>$2b$10$</code></div>
+      <div style="margin-top:.4rem">② <b>Access Key</b> — also on the API Keys page. Create one with <em>Bins: Create, Read, Update</em> permissions. Starts with <code>$2b$10$</code></div>
+      <div style="margin-top:.4rem">③ <b>Bin ID</b> — leave blank first time (will be created). On other devices paste the ID shown after creation.</div>
     </div>
+
     <div class="stack">
       <div>
-        <label class="field-label" for="apiKeyInput">JSONBin Master Key</label>
-        <input id="apiKeyInput" type="password" placeholder="$2b$10$…" autocomplete="off"/>
+        <label class="field-label" for="masterKeyInput">① Master Key <span class="muted">(X-Master-Key)</span></label>
+        <input id="masterKeyInput" type="password" placeholder="$2b$10$… your master key" autocomplete="off"/>
+        <div class="field-hint">Found under API Keys on jsonbin.io</div>
       </div>
       <div>
-        <label class="field-label" for="binIdInput">Bin ID <span class="muted">(leave blank to create new)</span></label>
-        <input id="binIdInput" type="text" placeholder="6-character hex, e.g. 6643f2e…" autocomplete="off"/>
+        <label class="field-label" for="accessKeyInput">② Access Key <span class="muted">(X-Access-Key)</span></label>
+        <input id="accessKeyInput" type="password" placeholder="$2b$10$… your access key" autocomplete="off"/>
+        <div class="field-hint">Create one with Bins: Create + Read + Update permissions</div>
       </div>
-      <div id="newBinDisplay" style="display:none">
-        <div class="field-label">✅ New bin created — save this ID for other devices:</div>
-        <div class="bin-id-box" id="newBinId"></div>
+      <div>
+        <label class="field-label" for="binIdInput">③ Bin ID <span class="muted">(leave blank to create new)</span></label>
+        <input id="binIdInput" type="text" placeholder="Leave blank for first setup — paste on other devices" autocomplete="off"/>
       </div>
     </div>
+
+    <div id="newBinDisplay" style="display:none">
+      <div class="field-label" style="color:var(--color-done)">✅ New bin created — copy this ID and use it on other devices:</div>
+      <div class="bin-id-box" id="newBinId"></div>
+      <div class="hint" style="margin-top:.4rem">Tap the ID above to select it, then copy it.</div>
+    </div>
+
     <div class="btns">
       <button id="btnCreateBin" class="btn btn-secondary">Create new bin</button>
       <button id="btnSaveSetup" class="btn btn-primary">Save &amp; connect</button>
     </div>
-    <div id="setupErr" class="err"></div>
+    <div id="setupMsg" class="hint"></div>
   </div>
 </div>
 
@@ -173,45 +148,28 @@ input:focus{outline:2px solid var(--color-primary);outline-offset:2px;border-col
   <aside class="sidebar">
     <div class="brand">
       <div class="logo">
-        <svg viewBox="0 0 64 64" width="32" height="32" fill="none" stroke="currentColor" stroke-width="4" aria-label="GR1 logo">
+        <svg viewBox="0 0 64 64" width="32" height="32" fill="none" stroke="currentColor" stroke-width="4">
           <path d="M10 46c10-16 18-28 22-28 6 0 8 16 16 16 5 0 8-6 12-12"/>
           <path d="M12 54h40" opacity=".3"/>
         </svg>
-        <div>
-          <h1>GR1 Progress</h1>
-          <div class="muted">Cross-device · Cloud sync</div>
-        </div>
+        <div><h1>GR1 Progress</h1><div class="muted">Cross-device · Cloud sync</div></div>
       </div>
-      <button class="btn btn-secondary" id="themeToggle" aria-label="Toggle dark mode" style="padding:.6rem .8rem">◐</button>
+      <button class="btn btn-secondary" id="themeToggle" style="padding:.6rem .8rem">◐</button>
     </div>
 
-    <!-- SYNC -->
     <div class="card">
       <h2>Sync</h2>
-      <p class="card-sub" id="syncStatus">Not connected</p>
+      <div id="syncStatus" class="hint" style="margin-bottom:.75rem">Not connected</div>
       <div class="btns">
         <button id="btnSync" class="btn btn-primary">↻ Sync now</button>
-        <button id="btnEditSetup" class="btn btn-secondary">Change key</button>
+        <button id="btnEditSetup" class="btn btn-secondary">Change keys</button>
         <button id="btnFit" class="btn btn-secondary">Fit map</button>
       </div>
-      <div class="hint" style="margin-top:.6rem">Same API key + Bin ID on every device = shared progress.</div>
     </div>
 
-    <!-- ROUTE -->
-    <div class="card">
-      <h2>Route</h2>
-      <p class="card-sub">Loads GR1 automatically. Upload your own GPX for better precision.</p>
-      <div class="stack">
-        <input type="file" id="gpxFile" accept=".gpx,.xml"/>
-        <button id="btnLoadDefault" class="btn btn-secondary">Load default GR1</button>
-      </div>
-      <div id="routeStatus" class="hint" style="margin-top:.6rem">Route not loaded yet.</div>
-    </div>
-
-    <!-- START -->
     <div class="card">
       <h2>Start location</h2>
-      <p class="card-sub">Type a town or landmark on the GR1 in France.</p>
+      <p class="card-sub">Search a town or landmark on the GR1.</p>
       <div class="stack">
         <input id="startQuery" type="text" placeholder="e.g. Rambouillet"/>
         <button id="btnSearchStart" class="btn btn-primary">Search start</button>
@@ -220,10 +178,9 @@ input:focus{outline:2px solid var(--color-primary);outline-offset:2px;border-col
       </div>
     </div>
 
-    <!-- END -->
     <div class="card">
       <h2>End location</h2>
-      <p class="card-sub">Type the end of the section you completed.</p>
+      <p class="card-sub">Search the end of the section you completed.</p>
       <div class="stack">
         <input id="endQuery" type="text" placeholder="e.g. Fontainebleau"/>
         <button id="btnSearchEnd" class="btn btn-primary">Search end</button>
@@ -232,10 +189,9 @@ input:focus{outline:2px solid var(--color-primary);outline-offset:2px;border-col
       </div>
     </div>
 
-    <!-- ADD SECTION -->
     <div class="card">
       <h2>Add completed section</h2>
-      <p class="card-sub">Name is optional — auto-generated from your choices.</p>
+      <p class="card-sub">Name is optional — auto-filled from your location choices.</p>
       <div class="stack">
         <input id="segName" type="text" placeholder="e.g. Rambouillet to Fontainebleau"/>
         <div class="btns">
@@ -246,13 +202,12 @@ input:focus{outline:2px solid var(--color-primary);outline-offset:2px;border-col
       </div>
     </div>
 
-    <!-- PROGRESS -->
     <div class="card">
       <h2>Progress</h2>
       <div class="legend">
         <div class="legend-item"><div class="legend-line" style="background:var(--color-route)"></div>Full route</div>
         <div class="legend-item"><div class="legend-line" style="background:var(--color-done)"></div>Completed</div>
-        <div class="legend-item"><div class="legend-line" style="background:var(--color-remaining);border-top:2px dashed var(--color-remaining);height:0"></div>Remaining</div>
+        <div class="legend-item"><div class="legend-line" style="background:var(--color-remaining)"></div>Remaining</div>
       </div>
       <div class="stats">
         <div class="stat"><div class="stat-label">Total route</div><div class="stat-value" id="statTotal">—</div></div>
@@ -266,12 +221,10 @@ input:focus{outline:2px solid var(--color-primary);outline-offset:2px;border-col
       </div>
     </div>
 
-    <!-- LIST -->
     <div class="card">
       <h2>Completed sections</h2>
       <div id="segmentsList" class="segments"></div>
     </div>
-
   </aside>
 
   <main class="map-wrap">
@@ -283,449 +236,192 @@ input:focus{outline:2px solid var(--color-primary);outline-offset:2px;border-col
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-// ─── Constants ───────────────────────────────────────────────────────────────
 const GPX_URL = 'https://hiking.waymarkedtrails.org/api/v1/details/relation/1567172/geometry/gpx';
-const LS_KEY  = 'gr1_setup_v3';
-const JB_BASE = 'https://api.jsonbin.io/v3';
+const LS_KEY  = 'gr1_setup_v4';
+const JB      = 'https://api.jsonbin.io/v3';
 
-// ─── State ───────────────────────────────────────────────────────────────────
-let apiKey = '', binId = '';
-let routeCoords = [], cumulative = [], totalKm = 0;
-let completedSegs = [];        // [{name, a, b, length, wrapped, coords}]
-let startPick = null, endPick = null;
-let searchMarkers = L.layerGroup();
+let masterKey='', accessKey='', binId='';
+let routeCoords=[], cumulative=[], totalKm=0;
+let completedSegs=[], startPick=null, endPick=null;
 
-// ─── Map setup ───────────────────────────────────────────────────────────────
-const map = L.map('map', { zoomControl: true });
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19, attribution: '© OpenStreetMap contributors'
-}).addTo(map);
-map.setView([48.75, 2.2], 9);
+// Map
+const map = L.map('map',{zoomControl:true});
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+map.setView([48.75,2.2],9);
+const layerFull=L.layerGroup().addTo(map), layerRem=L.layerGroup().addTo(map),
+      layerDone=L.layerGroup().addTo(map), layerSearch=L.layerGroup().addTo(map);
 
-const layerFull      = L.layerGroup().addTo(map);
-const layerRemaining = L.layerGroup().addTo(map);
-const layerDone      = L.layerGroup().addTo(map);
-searchMarkers.addTo(map);
+const $=id=>document.getElementById(id);
 
-// ─── Geometry helpers ────────────────────────────────────────────────────────
-function havKm(a, b) {
-  const R = 6371, r = Math.PI / 180;
-  const dLat = (b[0]-a[0])*r, dLon = (b[1]-a[1])*r;
-  const h = Math.sin(dLat/2)**2 + Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLon/2)**2;
-  return 2*R*Math.asin(Math.sqrt(h));
-}
-function buildCum(coords) {
-  const c = [0]; let s = 0;
-  for (let i = 1; i < coords.length; i++) { s += havKm(coords[i-1], coords[i]); c.push(s); }
-  return { c, total: s };
-}
-function nearest(lat, lng) {
-  let best = { i: 0, d: Infinity };
-  for (let i = 0; i < routeCoords.length; i++) {
-    const d = havKm([lat, lng], routeCoords[i]);
-    if (d < best.d) best = { i, d };
-  }
-  return best;
-}
-function sliceSeg(a, b) {
-  const direct = Math.abs(cumulative[b] - cumulative[a]);
-  const wrap   = totalKm - direct;
-  if (wrap < direct) {
-    // shorter path wraps around the loop
-    const coords = a < b
-      ? [...routeCoords.slice(b), ...routeCoords.slice(0, a+1)]
-      : [...routeCoords.slice(a), ...routeCoords.slice(0, b+1)];
-    return { coords, a, b, length: wrap, wrapped: true };
-  }
-  const coords = a < b ? routeCoords.slice(a, b+1) : routeCoords.slice(b, a+1).reverse();
-  return { coords, a, b, length: direct, wrapped: false };
-}
-function intervalsOf(seg) {
-  const lo = Math.min(seg.a, seg.b), hi = Math.max(seg.a, seg.b);
-  return seg.wrapped
-    ? [{ s: 0, e: lo }, { s: hi, e: routeCoords.length - 1 }]
-    : [{ s: lo, e: hi }];
-}
-function mergeIvs(list) {
-  if (!list.length) return [];
-  list.sort((x, y) => x.s - y.s);
-  const out = [{ ...list[0] }];
-  for (let i = 1; i < list.length; i++) {
-    const cur = list[i], last = out[out.length-1];
-    if (cur.s <= last.e) last.e = Math.max(last.e, cur.e);
-    else out.push({ ...cur });
-  }
-  return out;
-}
-function ivLen(iv) { return cumulative[iv.e] - cumulative[iv.s]; }
-function r1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
-
-// ─── Theme toggle ─────────────────────────────────────────────────────────────
+// Theme
 (function(){
-  const btn = document.getElementById('themeToggle');
-  const root = document.documentElement;
-  let theme = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
-  root.setAttribute('data-theme', theme);
-  btn.addEventListener('click', () => {
-    theme = theme === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', theme);
-  });
+  const btn=$('themeToggle'),root=document.documentElement;
+  let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  root.setAttribute('data-theme',d);
+  btn.onclick=()=>{d=d==='dark'?'light':'dark';root.setAttribute('data-theme',d);};
 })();
 
-// ─── DOM refs ────────────────────────────────────────────────────────────────
-const $ = id => document.getElementById(id);
-const els = {
-  overlay:       $('setupOverlay'),
-  apiKey:        $('apiKeyInput'),
-  binIdIn:       $('binIdInput'),
-  newBinDisplay: $('newBinDisplay'),
-  newBinId:      $('newBinId'),
-  setupErr:      $('setupErr'),
-  syncStatus:    $('syncStatus'),
-  mapSync:       $('mapSync'),
-  routeStatus:   $('routeStatus'),
-  startQuery:    $('startQuery'),
-  endQuery:      $('endQuery'),
-  startResults:  $('startResults'),
-  endResults:    $('endResults'),
-  startChosen:   $('startChosen'),
-  endChosen:     $('endChosen'),
-  segName:       $('segName'),
-  addErr:        $('addErr'),
-  statTotal:     $('statTotal'),
-  statDone:      $('statDone'),
-  statLeft:      $('statLeft'),
-  statPct:       $('statPct'),
-  progressFill:  $('progressFill'),
-  progLabel:     $('progLabel'),
-  progRight:     $('progRight'),
-  segmentsList:  $('segmentsList'),
+// Geo helpers
+function havKm(a,b){const R=6371,r=Math.PI/180,dLat=(b[0]-a[0])*r,dLon=(b[1]-a[1])*r;const h=Math.sin(dLat/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function buildCum(c){const a=[0];let s=0;for(let i=1;i<c.length;i++){s+=havKm(c[i-1],c[i]);a.push(s);}return{a,t:s};}
+function nearest(lat,lng){let b={i:0,d:Infinity};for(let i=0;i<routeCoords.length;i++){const d=havKm([lat,lng],routeCoords[i]);if(d<b.d)b={i,d};}return b;}
+function sliceSeg(a,b){const dl=Math.abs(cumulative[b]-cumulative[a]),wl=totalKm-dl;if(wl<dl){const c=a<b?[...routeCoords.slice(b),...routeCoords.slice(0,a+1)]:[...routeCoords.slice(a),...routeCoords.slice(0,b+1)];return{coords:c,a,b,length:wl,wrapped:true};}const c=a<b?routeCoords.slice(a,b+1):routeCoords.slice(b,a+1).reverse();return{coords:c,a,b,length:dl,wrapped:false};}
+function ivsOf(seg){const lo=Math.min(seg.a,seg.b),hi=Math.max(seg.a,seg.b);return seg.wrapped?[{s:0,e:lo},{s:hi,e:routeCoords.length-1}]:[{s:lo,e:hi}];}
+function mergeIvs(list){if(!list.length)return[];list.sort((x,y)=>x.s-y.s);const o=[{...list[0]}];for(let i=1;i<list.length;i++){const c=list[i],l=o[o.length-1];if(c.s<=l.e)l.e=Math.max(l.e,c.e);else o.push({...c});}return o;}
+function ivLen(iv){return cumulative[iv.e]-cumulative[iv.s];}
+function r1(x){return(Math.round(x*10)/10).toFixed(1);}
+
+// Cloud — uses BOTH headers as JSONBin requires
+function jbHeaders(extra={}){
+  const h={'Content-Type':'application/json','X-Master-Key':masterKey,'X-Access-Key':accessKey};
+  return Object.assign(h,extra);
+}
+function setSync(msg){$('syncStatus').textContent=msg;$('mapSync').textContent=msg;}
+
+async function cloudSave(){
+  const r=await fetch(`${JB}/b/${binId}`,{method:'PUT',headers:jbHeaders(),body:JSON.stringify({completedSegs,startPick,endPick})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||r.statusText);}
+  setSync('Synced '+new Date().toLocaleTimeString());
+}
+async function cloudLoad(){
+  setSync('Loading…');
+  const r=await fetch(`${JB}/b/${binId}/latest`,{headers:jbHeaders()});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||r.statusText);}
+  const rec=(await r.json()).record||{};
+  completedSegs=Array.isArray(rec.completedSegs)?rec.completedSegs:[];
+  startPick=rec.startPick||null; endPick=rec.endPick||null;
+  if(startPick)showChosen('start',startPick);
+  if(endPick)showChosen('end',endPick);
+  setSync('Synced '+new Date().toLocaleTimeString());
+  redraw();
+}
+async function createBin(){
+  const r=await fetch(`${JB}/b`,{method:'POST',headers:jbHeaders({'X-Bin-Name':'GR1 Progress'}),body:JSON.stringify({completedSegs:[],startPick:null,endPick:null})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||r.statusText);}
+  return(await r.json()).metadata.id;
+}
+
+// Setup
+function setMsg(txt,isErr=false){const el=$('setupMsg');el.textContent=txt;el.className=isErr?'err':'ok';}
+$('btnCreateBin').onclick=async()=>{
+  const mk=$('masterKeyInput').value.trim(), ak=$('accessKeyInput').value.trim();
+  if(!mk||!ak){setMsg('Enter both Master Key and Access Key first.',true);return;}
+  $('btnCreateBin').disabled=true; setMsg('Creating bin…');
+  try{masterKey=mk;accessKey=ak;const id=await createBin();$('binIdInput').value=id;$('newBinId').textContent=id;$('newBinDisplay').style.display='block';setMsg('✅ Bin created! Copy the ID above, then click Save & connect.');}
+  catch(e){setMsg('❌ '+e.message,true);}
+  $('btnCreateBin').disabled=false;
+};
+$('btnSaveSetup').onclick=async()=>{
+  const mk=$('masterKeyInput').value.trim(), ak=$('accessKeyInput').value.trim(), bid=$('binIdInput').value.trim();
+  if(!mk){setMsg('Enter your Master Key.',true);return;}
+  if(!ak){setMsg('Enter your Access Key.',true);return;}
+  if(!bid){setMsg('Enter a Bin ID or create one first.',true);return;}
+  $('btnSaveSetup').disabled=true; setMsg('Validating…');
+  try{
+    masterKey=mk; accessKey=ak; binId=bid;
+    const r=await fetch(`${JB}/b/${binId}/latest`,{headers:jbHeaders()});
+    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||r.statusText);}
+    localStorage.setItem(LS_KEY,JSON.stringify({masterKey,accessKey,binId}));
+    $('setupOverlay').classList.remove('open');
+    await loadRoute();
+  }catch(e){setMsg('❌ '+e.message,true);}
+  $('btnSaveSetup').disabled=false;
+};
+$('btnEditSetup').onclick=()=>{localStorage.removeItem(LS_KEY);location.reload();};
+
+// GPX
+function decodeGPX(txt){const xml=new DOMParser().parseFromString(txt,'text/xml');const pts=[...xml.querySelectorAll('trkseg trkpt')].map(n=>[parseFloat(n.getAttribute('lat')),parseFloat(n.getAttribute('lon'))]);if(pts.length<2)throw new Error('No GPX track points found.');return pts;}
+async function loadRoute(){
+  setSync('Loading GR1 route…');
+  try{
+    const txt=await fetch(GPX_URL).then(r=>{if(!r.ok)throw new Error('Could not load GR1 GPX.');return r.text();});
+    routeCoords=decodeGPX(txt);
+    const bc=buildCum(routeCoords); cumulative=bc.a; totalKm=bc.t;
+    layerFull.clearLayers();
+    L.polyline(routeCoords,{color:'#c44b4b',weight:4,opacity:.9}).addTo(layerFull);
+    map.fitBounds(L.polyline(routeCoords).getBounds(),{padding:[24,24]});
+    await cloudLoad().catch(e=>setSync('⚠️ Cloud error: '+e.message));
+  }catch(e){setSync('⚠️ '+e.message);}
+}
+$('btnSync').onclick=()=>cloudLoad().catch(e=>alert(e.message));
+$('btnFit').onclick=()=>{if(routeCoords.length)map.fitBounds(L.polyline(routeCoords).getBounds(),{padding:[24,24]});};
+
+// Search
+async function geocode(q){const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=fr&q=${encodeURIComponent(q)}`,{headers:{'Accept-Language':'en'}});if(!r.ok)throw new Error('Search failed');return r.json();}
+function showChosen(which,pick){const el=which==='start'?$('startChosen'):$('endChosen'),dot=which==='start'?'dot-start':'dot-end',lbl=which==='start'?'Start':'End';el.innerHTML=`<div class="chosen-tag"><span class="dot ${dot}"></span>${lbl}: ${pick.display_name.split(',')[0]} <span class="muted">· snapped ${r1(pick.snapDistanceKm||0)} km to route</span></div>`;}
+function pickResult(which,item){
+  if(!routeCoords.length){alert('Route not loaded yet.');return;}
+  const snap=nearest(item.lat,item.lon);
+  const pick={display_name:item.display_name,lat:item.lat,lon:item.lon,snapIndex:snap.i,snapDistanceKm:snap.d,snappedCoord:routeCoords[snap.i]};
+  if(which==='start'){startPick=pick;$('startResults').innerHTML='';}
+  else{endPick=pick;$('endResults').innerHTML='';}
+  showChosen(which,pick);
+  redraw();
+  cloudSave().catch(()=>{});
+}
+function renderResults(which,items){const box=which==='start'?$('startResults'):$('endResults');box.innerHTML='';if(!items.length){box.innerHTML='<div class="hint">No places found.</div>';return;}items.forEach(item=>{const b=document.createElement('button');b.className='result-btn';b.innerHTML=`<strong>${item.display_name.split(',')[0]}</strong><span>${item.display_name}</span>`;b.onclick=()=>pickResult(which,{display_name:item.display_name,lat:parseFloat(item.lat),lon:parseFloat(item.lon)});box.appendChild(b);});}
+async function doSearch(which){if(!routeCoords.length){alert('Route not loaded yet.');return;}const q=(which==='start'?$('startQuery').value:$('endQuery').value).trim();if(!q)return;try{renderResults(which,await geocode(q+' Île-de-France France'));}catch(e){alert(e.message);}}
+$('btnSearchStart').onclick=()=>doSearch('start');
+$('btnSearchEnd').onclick=()=>doSearch('end');
+$('startQuery').onkeydown=e=>{if(e.key==='Enter')doSearch('start');};
+$('endQuery').onkeydown=e=>{if(e.key==='Enter')doSearch('end');};
+
+// Add / Clear
+$('btnAdd').onclick=async()=>{
+  $('addErr').textContent='';
+  if(!startPick||!endPick){$('addErr').textContent='Select both a start and end location.';return;}
+  if(startPick.snapIndex===endPick.snapIndex){$('addErr').textContent='Start and end are the same point.';return;}
+  const seg=sliceSeg(startPick.snapIndex,endPick.snapIndex);
+  seg.name=$('segName').value.trim()||`${startPick.display_name.split(',')[0]} → ${endPick.display_name.split(',')[0]}`;
+  completedSegs.push(seg); $('segName').value='';
+  redraw();
+  try{await cloudSave();}catch(e){setSync('⚠️ Save failed: '+e.message);}
+};
+$('btnClear').onclick=async()=>{
+  if(!confirm('Clear all completed sections?'))return;
+  completedSegs=[]; redraw();
+  try{await cloudSave();}catch(e){setSync('⚠️ Save failed: '+e.message);}
 };
 
-// ─── Cloud ───────────────────────────────────────────────────────────────────
-function setSync(msg) { els.syncStatus.textContent = msg; els.mapSync.textContent = msg; }
-
-async function cloudSave() {
-  const body = { completedSegs, startPick, endPick };
-  const r = await fetch(`${JB_BASE}/b/${binId}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json', 'X-Master-Key': apiKey },
-    body: JSON.stringify(body)
-  });
-  if (!r.ok) throw new Error((await r.json())?.message || r.statusText);
-  const t = new Date().toLocaleTimeString();
-  setSync(`Synced ${t}`);
+// Redraw
+function redraw(){
+  if(!routeCoords.length)return;
+  layerDone.clearLayers(); layerRem.clearLayers(); layerSearch.clearLayers();
+  if(startPick)L.circleMarker(startPick.snappedCoord,{radius:7,color:'#4f9877',fillColor:'#4f9877',fillOpacity:1}).addTo(layerSearch).bindPopup('Start: '+startPick.display_name);
+  if(endPick)L.circleMarker(endPick.snappedCoord,{radius:7,color:'#c44b4b',fillColor:'#c44b4b',fillOpacity:1}).addTo(layerSearch).bindPopup('End: '+endPick.display_name);
+  // Rebuild coords from route indices (fixes cross-device coord loss)
+  completedSegs=completedSegs.map(s=>{const f=sliceSeg(s.a,s.b);return{...s,coords:f.coords};});
+  const merged=mergeIvs(completedSegs.flatMap(ivsOf));
+  let done=0; merged.forEach(iv=>done+=ivLen(iv));
+  let cursor=0;
+  merged.forEach(iv=>{if(iv.s>cursor){const c=routeCoords.slice(cursor,iv.s+1);if(c.length>1)L.polyline(c,{color:'#cc8a22',weight:6,opacity:.75,dashArray:'10 8'}).addTo(layerRem);}cursor=iv.e;});
+  if(cursor<routeCoords.length-1){const c=routeCoords.slice(cursor);if(c.length>1)L.polyline(c,{color:'#cc8a22',weight:6,opacity:.75,dashArray:'10 8'}).addTo(layerRem);}
+  completedSegs.forEach(s=>L.polyline(s.coords,{color:'#0b6e4f',weight:8,opacity:.93}).addTo(layerDone).bindPopup(`<b>${s.name}</b><br>${r1(s.length)} km`));
+  const pct=totalKm?Math.round(done/totalKm*100):0, left=Math.max(0,totalKm-done);
+  $('statTotal').textContent=`${r1(totalKm)} km`;
+  $('statDone').textContent=`${r1(done)} km`;
+  $('statLeft').textContent=`${r1(left)} km`;
+  $('statPct').textContent=`${pct}%`;
+  $('progressFill').style.width=`${pct}%`;
+  $('progLabel').textContent=`${pct}% done`;
+  $('progRight').textContent=`${r1(left)} km left`;
+  renderList();
 }
-
-async function cloudLoad() {
-  setSync('Loading…');
-  const r = await fetch(`${JB_BASE}/b/${binId}/latest`, {
-    headers: { 'X-Master-Key': apiKey }
-  });
-  if (!r.ok) throw new Error((await r.json())?.message || r.statusText);
-  const rec = (await r.json()).record || {};
-  completedSegs = Array.isArray(rec.completedSegs) ? rec.completedSegs : [];
-  startPick = rec.startPick || null;
-  endPick   = rec.endPick   || null;
-  if (startPick) showChosen('start', startPick);
-  if (endPick)   showChosen('end',   endPick);
-  setSync('Synced ' + new Date().toLocaleTimeString());
-  redraw();
-}
-
-async function createBin() {
-  const r = await fetch(`${JB_BASE}/b`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Master-Key': apiKey, 'X-Bin-Name': 'GR1 Progress' },
-    body: JSON.stringify({ completedSegs: [], startPick: null, endPick: null })
-  });
-  if (!r.ok) throw new Error((await r.json())?.message || r.statusText);
-  return (await r.json()).metadata.id;
-}
-
-// ─── Setup flow ──────────────────────────────────────────────────────────────
-function saveSetupLocally() {
-  localStorage.setItem(LS_KEY, JSON.stringify({ apiKey, binId }));
-}
-
-$('btnCreateBin').addEventListener('click', async () => {
-  const key = els.apiKey.value.trim();
-  if (!key) { els.setupErr.textContent = 'Paste your API key first.'; return; }
-  els.setupErr.textContent = '';
-  $('btnCreateBin').disabled = true;
-  try {
-    apiKey = key;
-    const id = await createBin();
-    els.newBinId.textContent = id;
-    els.binIdIn.value = id;
-    els.newBinDisplay.style.display = 'block';
-    els.setupErr.textContent = '✅ Bin created! Copy the ID above, then click Save & connect.';
-    els.setupErr.style.color = 'var(--color-done)';
-  } catch(e) {
-    els.setupErr.textContent = '❌ ' + e.message;
-    els.setupErr.style.color = '#c44b4b';
-  }
-  $('btnCreateBin').disabled = false;
-});
-
-$('btnSaveSetup').addEventListener('click', async () => {
-  const key = els.apiKey.value.trim();
-  const bid = els.binIdIn.value.trim();
-  els.setupErr.style.color = '#c44b4b';
-  if (!key) { els.setupErr.textContent = 'Enter your API key.'; return; }
-  if (!bid) { els.setupErr.textContent = 'Enter a Bin ID or create one first.'; return; }
-  $('btnSaveSetup').disabled = true;
-  try {
-    apiKey = key; binId = bid;
-    // validate by fetching the bin
-    const r = await fetch(`${JB_BASE}/b/${binId}/latest`, { headers: { 'X-Master-Key': apiKey } });
-    if (!r.ok) throw new Error('Could not read bin – check key and Bin ID.');
-    saveSetupLocally();
-    els.overlay.classList.remove('open');
-    await loadDefaultRoute();
-  } catch(e) {
-    els.setupErr.textContent = '❌ ' + e.message;
-    $('btnSaveSetup').disabled = false;
-  }
-});
-
-$('btnEditSetup').addEventListener('click', () => {
-  localStorage.removeItem(LS_KEY);
-  location.reload();
-});
-
-// ─── Route loading ───────────────────────────────────────────────────────────
-async function loadRouteCoords(coords) {
-  routeCoords = coords;
-  const bc = buildCum(coords);
-  cumulative = bc.c; totalKm = bc.total;
-  layerFull.clearLayers();
-  L.polyline(routeCoords, { color: '#c44b4b', weight: 4, opacity: .9 }).addTo(layerFull);
-  map.fitBounds(L.polyline(routeCoords).getBounds(), { padding: [24, 24] });
-  els.routeStatus.textContent = `GR1 loaded · ${r1(totalKm)} km total`;
-}
-
-function decodeGPX(txt) {
-  const xml = new DOMParser().parseFromString(txt, 'text/xml');
-  const pts = [...xml.querySelectorAll('trkseg trkpt')].map(n => [
-    parseFloat(n.getAttribute('lat')), parseFloat(n.getAttribute('lon'))
-  ]);
-  if (pts.length < 2) throw new Error('No GPX track points found.');
-  return pts;
-}
-
-async function loadDefaultRoute() {
-  els.routeStatus.textContent = 'Loading GR1 route…';
-  try {
-    // Try Waymarked Trails first, fallback message if CORS blocked
-    const txt = await fetch(GPX_URL).then(r => {
-      if (!r.ok) throw new Error('GPX fetch failed');
-      return r.text();
-    });
-    await loadRouteCoords(decodeGPX(txt));
-    await cloudLoad().catch(e => setSync('Cloud error: ' + e.message));
-  } catch(e) {
-    els.routeStatus.textContent = '⚠️ Could not load default route. Please upload a GR1 GPX file.';
-  }
-}
-
-$('btnLoadDefault').addEventListener('click', () => loadDefaultRoute());
-
-$('gpxFile').addEventListener('change', async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    const txt = await f.text();
-    await loadRouteCoords(decodeGPX(txt));
-    completedSegs = [];
-    await cloudLoad().catch(() => {});
-  } catch(err) { alert(err.message); }
-});
-
-// ─── Location search ─────────────────────────────────────────────────────────
-async function geocode(q) {
-  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=fr&q=${encodeURIComponent(q)}`;
-  const r = await fetch(url, { headers: { 'Accept-Language': 'en' } });
-  if (!r.ok) throw new Error('Search failed');
-  return r.json();
-}
-
-function showChosen(which, pick) {
-  const el   = which === 'start' ? els.startChosen : els.endChosen;
-  const dot  = which === 'start' ? 'dot-start' : 'dot-end';
-  const label = which === 'start' ? 'Start' : 'End';
-  const snap = r1(pick.snapDistanceKm || 0);
-  el.innerHTML = `<div class="chosen-tag"><span class="dot ${dot}"></span>${label}: ${pick.display_name.split(',')[0]} &nbsp;<span class="muted">snapped ${snap} km to route</span></div>`;
-}
-
-function pickResult(which, item) {
-  if (!routeCoords.length) { alert('Route not loaded yet.'); return; }
-  const snap = nearest(item.lat, item.lon);
-  const pick = {
-    display_name: item.display_name,
-    lat: item.lat, lon: item.lon,
-    snapIndex: snap.i, snapDistanceKm: snap.d,
-    snappedCoord: routeCoords[snap.i]
-  };
-  // show snap marker
-  searchMarkers.clearLayers();
-  if (startPick) L.circleMarker(startPick.snappedCoord, { radius: 7, color: '#4f9877', fillColor: '#4f9877', fillOpacity: 1 }).addTo(searchMarkers).bindPopup('Start: ' + startPick.display_name);
-  if (endPick)   L.circleMarker(endPick.snappedCoord,   { radius: 7, color: '#c44b4b', fillColor: '#c44b4b', fillOpacity: 1 }).addTo(searchMarkers).bindPopup('End: ' + endPick.display_name);
-
-  if (which === 'start') {
-    startPick = pick;
-    L.circleMarker(pick.snappedCoord, { radius: 7, color: '#4f9877', fillColor: '#4f9877', fillOpacity: 1 }).addTo(searchMarkers).bindPopup('Start: ' + item.display_name);
-    els.startResults.innerHTML = '';
-  } else {
-    endPick = pick;
-    L.circleMarker(pick.snappedCoord, { radius: 7, color: '#c44b4b', fillColor: '#c44b4b', fillOpacity: 1 }).addTo(searchMarkers).bindPopup('End: ' + item.display_name);
-    els.endResults.innerHTML = '';
-  }
-  showChosen(which, pick);
-  cloudSave().catch(() => {});
-}
-
-function renderResults(which, items) {
-  const box = which === 'start' ? els.startResults : els.endResults;
-  box.innerHTML = '';
-  if (!items.length) { box.innerHTML = '<div class="hint">No places found.</div>'; return; }
-  items.forEach(item => {
-    const btn = document.createElement('button');
-    btn.className = 'result-btn';
-    btn.innerHTML = `<strong>${item.display_name.split(',')[0]}</strong><span>${item.display_name}</span>`;
-    btn.onclick = () => pickResult(which, { display_name: item.display_name, lat: parseFloat(item.lat), lon: parseFloat(item.lon) });
-    box.appendChild(btn);
-  });
-}
-
-async function doSearch(which) {
-  if (!routeCoords.length) { alert('Wait for the route to load first.'); return; }
-  const q = (which === 'start' ? els.startQuery.value : els.endQuery.value).trim();
-  if (!q) return;
-  try {
-    const items = await geocode(q + ' Île-de-France France');
-    renderResults(which, items);
-  } catch(e) { alert(e.message); }
-}
-
-$('btnSearchStart').addEventListener('click', () => doSearch('start'));
-$('btnSearchEnd').addEventListener('click',   () => doSearch('end'));
-els.startQuery.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch('start'); });
-els.endQuery.addEventListener('keydown',   e => { if (e.key === 'Enter') doSearch('end'); });
-
-// ─── Add / clear segments ────────────────────────────────────────────────────
-$('btnAdd').addEventListener('click', async () => {
-  els.addErr.textContent = '';
-  if (!startPick || !endPick) { els.addErr.textContent = 'Select both a start and end location first.'; return; }
-  if (startPick.snapIndex === endPick.snapIndex) { els.addErr.textContent = 'Start and end are the same point.'; return; }
-  const seg = sliceSeg(startPick.snapIndex, endPick.snapIndex);
-  seg.name = els.segName.value.trim() || `${startPick.display_name.split(',')[0]} → ${endPick.display_name.split(',')[0]}`;
-  completedSegs.push(seg);
-  els.segName.value = '';
-  redraw();
-  try { await cloudSave(); } catch(e) { setSync('⚠️ Save failed: ' + e.message); }
-});
-
-$('btnClear').addEventListener('click', async () => {
-  if (!confirm('Clear all completed sections from the map and cloud?')) return;
-  completedSegs = [];
-  redraw();
-  try { await cloudSave(); } catch(e) { setSync('⚠️ Save failed: ' + e.message); }
-});
-
-// ─── Redraw ──────────────────────────────────────────────────────────────────
-function redraw() {
-  if (!routeCoords.length) return;
-  layerDone.clearLayers();
-  layerRemaining.clearLayers();
-  searchMarkers.clearLayers();
-
-  // re-draw start/end markers
-  if (startPick) L.circleMarker(startPick.snappedCoord, { radius: 7, color: '#4f9877', fillColor: '#4f9877', fillOpacity: 1 }).addTo(searchMarkers);
-  if (endPick)   L.circleMarker(endPick.snappedCoord,   { radius: 7, color: '#c44b4b', fillColor: '#c44b4b', fillOpacity: 1 }).addTo(searchMarkers);
-
-  // rebuild segments with fresh coords from current routeCoords (fixes cross-device coord loss)
-  completedSegs = completedSegs.map(seg => {
-    const fresh = sliceSeg(seg.a, seg.b);
-    return { ...seg, coords: fresh.coords };
-  });
-
-  const merged = mergeIvs(completedSegs.flatMap(intervalsOf));
-  let done = 0;
-  merged.forEach(iv => done += ivLen(iv));
-
-  // remaining
-  let cursor = 0;
-  merged.forEach(iv => {
-    if (iv.s > cursor) {
-      const c = routeCoords.slice(cursor, iv.s + 1);
-      if (c.length > 1) L.polyline(c, { color: '#cc8a22', weight: 6, opacity: .75, dashArray: '10 8' }).addTo(layerRemaining);
-    }
-    cursor = iv.e;
-  });
-  if (cursor < routeCoords.length - 1) {
-    const c = routeCoords.slice(cursor);
-    if (c.length > 1) L.polyline(c, { color: '#cc8a22', weight: 6, opacity: .75, dashArray: '10 8' }).addTo(layerRemaining);
-  }
-
-  // completed
-  completedSegs.forEach(seg => {
-    L.polyline(seg.coords, { color: '#0b6e4f', weight: 8, opacity: .93 })
-      .addTo(layerDone)
-      .bindPopup(`<b>${seg.name}</b><br>${r1(seg.length)} km`);
-  });
-
-  // stats
-  const pct = totalKm ? Math.round(done / totalKm * 100) : 0;
-  const left = Math.max(0, totalKm - done);
-  els.statTotal.textContent = `${r1(totalKm)} km`;
-  els.statDone.textContent  = `${r1(done)} km`;
-  els.statLeft.textContent  = `${r1(left)} km`;
-  els.statPct.textContent   = `${pct}%`;
-  els.progressFill.style.width = `${pct}%`;
-  els.progLabel.textContent = `${pct}% done`;
-  els.progRight.textContent = `${r1(left)} km left`;
-
-  renderSegList();
-}
-
-function renderSegList() {
-  const box = els.segmentsList;
-  box.innerHTML = '';
-  if (!completedSegs.length) {
-    box.innerHTML = '<div class="hint">No completed sections yet. Add your first one above.</div>';
-    return;
-  }
-  completedSegs.forEach((seg, idx) => {
-    const div = document.createElement('div');
-    div.className = 'segment-card';
-    div.innerHTML = `
-      <div class="segment-info">
-        <div class="segment-name">${seg.name}</div>
-        <div class="segment-dist">${r1(seg.length)} km</div>
-      </div>
-      <button class="btn btn-secondary" style="flex-shrink:0;padding:.5rem .75rem;font-size:var(--text-xs)" data-idx="${idx}">✕</button>`;
-    div.querySelector('button').addEventListener('click', async () => {
-      completedSegs.splice(idx, 1);
-      redraw();
-      try { await cloudSave(); } catch(e) { setSync('⚠️ Save failed'); }
-    });
+function renderList(){
+  const box=$('segmentsList'); box.innerHTML='';
+  if(!completedSegs.length){box.innerHTML='<div class="hint">No completed sections yet.</div>';return;}
+  completedSegs.forEach((s,idx)=>{
+    const div=document.createElement('div'); div.className='segment-card';
+    div.innerHTML=`<div><div class="segment-name">${s.name}</div><div class="segment-dist">${r1(s.length)} km</div></div><button class="btn btn-secondary" style="flex-shrink:0;padding:.4rem .7rem;font-size:var(--text-xs)" data-idx="${idx}">✕</button>`;
+    div.querySelector('button').onclick=async()=>{completedSegs.splice(idx,1);redraw();try{await cloudSave();}catch(e){setSync('⚠️ Save failed');}};
     box.appendChild(div);
   });
 }
 
-// ─── Other controls ──────────────────────────────────────────────────────────
-$('btnSync').addEventListener('click',  () => cloudLoad().catch(e => alert(e.message)));
-$('btnFit').addEventListener('click',   () => { if (routeCoords.length) map.fitBounds(L.polyline(routeCoords).getBounds(), { padding: [24, 24] }); });
-
-// ─── Init ─────────────────────────────────────────────────────────────────────
-(async function init() {
-  const saved = (() => { try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch(e) { return null; } })();
-  if (saved && saved.apiKey && saved.binId) {
-    apiKey = saved.apiKey; binId = saved.binId;
-    els.overlay.classList.remove('open');
-    await loadDefaultRoute();
-  }
-  // else setup overlay stays open
+// Init
+(function(){
+  const s=localStorage.getItem(LS_KEY);
+  if(s){try{const c=JSON.parse(s);masterKey=c.masterKey;accessKey=c.accessKey;binId=c.binId;$('setupOverlay').classList.remove('open');loadRoute();}catch(e){}}
 })();
 </script>
 </body>
